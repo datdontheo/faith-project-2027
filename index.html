@@ -129,6 +129,8 @@ ol.items{list-style:none;margin-top:6px}
 .prog i{display:block;height:100%;width:0;background:var(--red);transition:width .35s ease}
 /* form */
 form{display:grid;gap:16px;margin-top:22px}
+.req{color:var(--red)}
+.hint{display:block;margin-top:6px;font-size:12.5px;color:var(--ink2)}
 label{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:7px}
 input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;border:1.5px solid #d8cbb3;background:#fff;color:var(--ink);padding:14px 15px;border-radius:10px;font:inherit;font-size:16px}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(154,74,34,.14)}
@@ -297,10 +299,11 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
  <h2>Register for the Faith Project.</h2>
  <p>Add your details and sign the pledge. We will message you on WhatsApp with your orientation date.</p>
  <form id="f" novalidate>
-  <div><label for="name">Full name</label><input id="name" type="text" autocomplete="name"></div>
-  <div><label for="wa">WhatsApp number</label><input id="wa" type="tel" autocomplete="tel" placeholder="e.g. 027 000 0000"></div>
+  <div><label for="name">Full name <span class="req">*</span></label><input id="name" type="text" autocomplete="name" required></div>
+  <div><label for="wa">WhatsApp number <span class="req">*</span></label><input id="wa" type="tel" autocomplete="tel" placeholder="e.g. 027 000 0000" required><small class="hint">Outside Ghana? Add your country code, e.g. +44.</small></div>
   <div><label for="email">Email (optional)</label><input id="email" type="email" autocomplete="email"></div>
-  <div><label for="loc">City or town</label><input id="loc" type="text"></div>
+  <div><label for="country">Country</label><input id="country" type="text" autocomplete="country-name" list="countries" placeholder="e.g. Ghana"><datalist id="countries"><option value="Ghana"><option value="Nigeria"><option value="United Kingdom"><option value="United States"><option value="Canada"><option value="Germany"><option value="South Africa"><option value="Côte d’Ivoire"><option value="Togo"></datalist></div>
+  <div><label for="loc">City or town</label><input id="loc" type="text" autocomplete="address-level2"></div>
   <div><label for="church">Are you part of Kingdom Seekers?</label><select id="church"><option value="">Choose one</option><option>Yes, I am a member</option><option>I attend sometimes</option><option>No, I was invited or saw the billboard</option><option>No, I found it online</option></select></div>
   <div><label for="walk">How long have you walked with Jesus?</label><select id="walk"><option value="">Choose one</option><option>I am just starting</option><option>Under 2 years</option><option>2 to 10 years</option><option>More than 10 years</option></select></div>
   <div><label for="why">Why do you want to join? (optional)</label><textarea id="why"></textarea><div class="hintx">You do not need to share the matter you are believing God for.</div></div>
@@ -364,9 +367,10 @@ function say(t,ok){msg.textContent=t;msg.className='msg show'+(ok?' ok':'')}
 f.addEventListener('submit',async e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- if(!v('name')||!v('wa')||!v('loc')) return say('Please fill in your name, WhatsApp number and city.');
+ if(!v('name')||!v('wa')) return say('Please fill in your name and WhatsApp number so we can reach you.');
+ if(v('wa').replace(/\D/g,'').length<9) return say('Please check your WhatsApp number. Add your country code if you are outside Ghana.');
  if(!document.getElementById('pl').checked||!document.getElementById('ok').checked) return say('Please tick both boxes to sign the pledge and confirm contact.');
- const data={name:v('name'),whatsapp:v('wa'),email:v('email'),location:v('loc'),kingdomSeekers:v('church'),walk:v('walk'),why:v('why'),pledge:'signed',signedAt:new Date().toISOString()};
+ const data={name:v('name'),whatsapp:v('wa'),email:v('email'),location:[v('loc'),v('country')].filter(Boolean).join(', '),kingdomSeekers:v('church'),walk:v('walk'),why:v('why'),pledge:'signed',signedAt:new Date().toISOString()};
  if(!FORM_ENDPOINT) return say('Preview only: sign-ups are not connected yet, so nothing was sent.');
  try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});if(!r.ok)throw 0;f.reset();say('Thank you. You are registered. We will message you on WhatsApp with your next steps.',true)}
  catch(_){say('Something went wrong. Please try again, or WhatsApp 050 898 2656.')}
