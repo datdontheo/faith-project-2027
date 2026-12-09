@@ -244,11 +244,11 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
  <div class="no rv">05 · Every week</div>
  <h2 class="rv">Your weekly rhythm.</h2>
  <ul class="check rv">
-  <li><b>Fast.</b> One day a week in weeks 1–2, then two days. 6 am to 6 pm.</li>
+  <li><b>Fast twice a week,</b> on two days of your choosing. 6 am to 6 pm.</li>
   <li><b>Teaching on Zoom, Monday and Wednesday.</b> <span class="ref">Hebrews 10:25</span></li>
   <li><b>Friday.</b> Discussion, practice and testimonies.</li>
   <li><b>One new step on your case.</b> Something practical, every week.</li>
-  <li><b>Your partner.</b> Check on each other at least every other day. <span class="ref">Ecclesiastes 4:9–10</span></li>
+  <li><b>Your accountability partner.</b> Someone checking in at least every other day to keep you on track. <span class="ref">Ecclesiastes 4:9–10</span></li>
  </ul>
  <p class="teaser rv">What you’ll leave behind ↓</p>
 </div></section>
@@ -257,7 +257,7 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
  <div class="no rv">06 · For 90 days I will avoid</div>
  <h2 class="rv">Six things that steal faith.</h2>
  <ul class="x rv">
-  <li><b>Words that contradict God.</b> <span class="ref">Proverbs 18:21</span></li>
+  <li><b>Speaking against God’s Word.</b> We deliberately guard our words. <span class="ref">Proverbs 18:21</span></li>
   <li><b>The phone, news and busyness</b> taking the Word’s place. <span class="ref">1 Cor 6:12</span></li>
   <li><b>Feeding fear,</b> offence, bitterness or lust. <span class="ref">2 Cor 10:5</span></li>
   <li><b>One life on Sunday,</b> another on Monday. <span class="ref">John 8:31</span></li>
@@ -318,7 +318,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const 
 // Narration: one switch for the whole page. Paused stays paused on every slide; playing plays each slide's voice as it arrives.
 const VO_COUNT=9, snd=document.getElementById('snd');
 const bed=new Audio('audio/bed.mp3');bed.loop=true;bed.preload='none';
-const vo=[];function getVo(i){if(i>=VO_COUNT)return null;if(!vo[i]){const a=new Audio('audio/vo'+(i+1)+'.mp3');a.preload='auto';a.onplay=()=>talk(true);a.onpause=a.onended=()=>talk(false);vo[i]=a}return vo[i]}
+const vo=[];function getVo(i){if(i>=VO_COUNT)return null;if(!vo[i]){const a=new Audio('audio/vo'+(i+1)+'.mp3?v=3');a.preload='auto';a.onplay=()=>talk(true);a.onpause=a.onended=()=>talk(false);vo[i]=a}return vo[i]}
 let soundOn=false,cur=0;
 function talk(t){snd.classList.toggle('talk',t&&soundOn);try{bed.volume=t?.55:1}catch(_){}}
 function stopAll(){vo.forEach(a=>{if(a){a.pause()}})}
