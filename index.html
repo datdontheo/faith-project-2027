@@ -130,7 +130,7 @@ ol.items{list-style:none;margin-top:6px}
 /* form */
 form{display:grid;gap:16px;margin-top:22px}
 .req{color:var(--red)}
-.hint{display:block;margin-top:6px;font-size:12.5px;color:var(--ink2)}
+.phonehint{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink2)}
 label{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:7px}
 input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;border:1.5px solid #d8cbb3;background:#fff;color:var(--ink);padding:14px 15px;border-radius:10px;font:inherit;font-size:16px}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(154,74,34,.14)}
@@ -300,7 +300,7 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
  <p>Add your details and sign the pledge. We will message you on WhatsApp with your orientation date.</p>
  <form id="f" novalidate>
   <div><label for="name">Full name <span class="req">*</span></label><input id="name" type="text" autocomplete="name" required></div>
-  <div><label for="wa">WhatsApp number <span class="req">*</span></label><input id="wa" type="tel" autocomplete="tel" placeholder="e.g. 027 000 0000" required><small class="hint">Outside Ghana? Add your country code, e.g. +44.</small></div>
+  <div><label for="wa">WhatsApp number <span class="req">*</span></label><input id="wa" type="tel" autocomplete="tel" placeholder="e.g. 027 000 0000" required><small class="phonehint">Outside Ghana? Add your country code, e.g. +44.</small></div>
   <div><label for="email">Email (optional)</label><input id="email" type="email" autocomplete="email"></div>
   <div><label for="country">Country</label><input id="country" type="text" autocomplete="country-name" list="countries" placeholder="e.g. Ghana"><datalist id="countries"><option value="Ghana"><option value="Nigeria"><option value="United Kingdom"><option value="United States"><option value="Canada"><option value="Germany"><option value="South Africa"><option value="Côte d’Ivoire"><option value="Togo"></datalist></div>
   <div><label for="loc">City or town</label><input id="loc" type="text" autocomplete="address-level2"></div>
