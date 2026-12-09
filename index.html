@@ -235,7 +235,7 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
  <h2 class="rv">Your weekly rhythm.</h2>
  <ul class="check rv">
   <li><b>Fast.</b> One day a week in weeks 1–2, then two days. 6 am to 6 pm.</li>
-  <li><b>Teaching, Monday and Wednesday.</b> <span class="ref">Hebrews 10:25</span></li>
+  <li><b>Teaching on Zoom, Monday and Wednesday.</b> <span class="ref">Hebrews 10:25</span></li>
   <li><b>Friday.</b> Discussion, practice and testimonies.</li>
   <li><b>One new step on your case.</b> Something practical, every week.</li>
   <li><b>Your partner.</b> Check on each other at least every other day. <span class="ref">Ecclesiastes 4:9–10</span></li>
@@ -293,7 +293,7 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
   <button class="pill" type="submit">Sign the pledge and register</button>
   <div class="msg" id="msg"></div>
  </form>
- <div class="foot">Questions? Call or WhatsApp 027 145 0146</div>
+ <div class="foot">Questions? Call or WhatsApp<br><a href="https://wa.me/233508982656"><b>050 898 2656</b></a> · <a href="https://wa.me/233243138213"><b>024 313 8213</b></a></div>
 </div></section>
 
 </div>
@@ -318,7 +318,7 @@ f.addEventListener('submit',async e=>{
  const data={name:v('name'),whatsapp:v('wa'),email:v('email'),location:v('loc'),kingdomSeekers:v('church'),walk:v('walk'),why:v('why'),pledge:'signed',signedAt:new Date().toISOString()};
  if(!FORM_ENDPOINT) return say('Preview only: sign-ups are not connected yet, so nothing was sent.');
  try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});if(!r.ok)throw 0;f.reset();say('Thank you. You are registered. We will message you on WhatsApp with your next steps.',true)}
- catch(_){say('Something went wrong. Please try again, or WhatsApp 027 145 0146.')}
+ catch(_){say('Something went wrong. Please try again, or WhatsApp 050 898 2656.')}
 });
 </script>
 </body>
