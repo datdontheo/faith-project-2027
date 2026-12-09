@@ -98,6 +98,22 @@ ol.items{list-style:none;margin-top:6px}
 .card.in .rv{opacity:1;transform:none}
 .card.in .rv:nth-child(2){transition-delay:.08s}.card.in .rv:nth-child(3){transition-delay:.16s}.card.in .rv:nth-child(4){transition-delay:.24s}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.next span{animation:none}.feed{scroll-behavior:auto}}
+.check,.x{list-style:none;margin-top:4px}
+.check li,.x li{position:relative;padding:10px 0 10px 34px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.check li:first-child,.x li:first-child{border-top:0}
+.check li b,.x li b{color:var(--ink)}
+.check li:before,.x li:before{position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.check li:before{content:"✓";background:var(--brown)}
+.x li:before{content:"✕";background:var(--red)}
+.tl{list-style:none;margin-top:6px;position:relative}
+.tl:before{content:"";position:absolute;left:80px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:70px 1fr;gap:22px;padding:9px 0;position:relative}
+.tl li:after{content:"";position:absolute;left:76px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.tl span{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brown);padding-top:9px}
+.tl div{font-size:14px;color:var(--ink2);line-height:1.45}.tl b{display:block;color:var(--ink);font-size:15px}
+.pledgetext{font-size:17.5px!important;line-height:1.6;font-style:italic;color:#f6ecdc!important}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:21;background:rgba(58,29,17,.12)}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .35s ease}
 /* form */
 form{display:grid;gap:16px;margin-top:22px}
 label{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:7px}
@@ -125,7 +141,7 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
       <path d="M60.4,58.21c-.97,0-1.63.48-1.63,1.25,0,1.59,2.42,1.04,2.42,2.03,0,.35-.31.54-.84.54-.48,0-1.06-.23-1.52-.65l-.33.65c.46.42,1.13.71,1.83.71.99,0,1.69-.49,1.69-1.29,0-1.61-2.41-1.09-2.41-2.07,0-.3.29-.47.73-.47.34,0,.83.12,1.31.42l.31-.67c-.42-.28-.99-.46-1.57-.46M50.65,60.69v-1.77h1.06c.69,0,1.09.28,1.09.87s-.4.9-1.09.9h-1.06ZM52.74,62.72h.86l-1.01-1.5c.6-.23.93-.74.93-1.45,0-.97-.66-1.53-1.81-1.53h-1.82v4.48h.76v-1.35h1.06c.07,0,.14,0,.2,0l.82,1.36ZM44.5,58.92v-.68h-3.2v4.48h3.28v-.68h-2.52v-1.24h2.19v-.68h-2.19v-1.21h2.45ZM35.29,62.72h.91l-1.85-2.57,1.74-1.91h-.89l-2.14,2.32v-2.32h-.76v4.48h.76v-1.14l.76-.84,1.47,1.98ZM26.89,58.92v-.68h-3.2v4.48h3.28v-.68h-2.52v-1.24h2.19v-.68h-2.19v-1.21h2.45ZM18.29,58.92v-.68h-3.2v4.48h3.28v-.68h-2.52v-1.24h2.19v-.68h-2.19v-1.21h2.45ZM8.18,58.21c-.97,0-1.63.48-1.63,1.25,0,1.59,2.42,1.04,2.42,2.03,0,.35-.31.54-.84.54-.48,0-1.06-.23-1.52-.65l-.33.65c.46.42,1.13.71,1.83.71.99,0,1.69-.49,1.69-1.29,0-1.61-2.41-1.09-2.41-2.07,0-.3.29-.47.73-.47.34,0,.83.12,1.31.42l.31-.67c-.42-.28-.99-.46-1.57-.46"/>
     </g>
   </svg><a class="pill" href="#c-reg" data-go="reg">Register</a></div>
-<div class="dots" id="dots"></div>
+<div class="prog"><i id="bar"></i></div>
 <div class="count" id="count"></div>
 <div class="next" id="next"><span>Swipe up ↑</span></div>
 
@@ -159,7 +175,6 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
       <path d="M270.34,244.72l7.83-17.37-9.27,2.11v-3.42s13.99-3.18,13.99-3.18l.18,1.86-8.59,19.07-4.13.94Z"/>
     </g>
   </svg>
-  <p class="tag">Faith is in Jesus. Walk with Him.</p>
   <p class="meta">90 days · 4 January – 3 April 2027</p>
   <div class="cta"><a class="pill" href="#c-reg" data-go="reg">Register to join</a></div>
  </div>
@@ -168,110 +183,101 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
 
 <section class="card"><div class="sheet">
  <div class="no rv">Be honest</div>
- <h2 class="big rv">Been believing God for something… for a long time?</h2>
- <p class="lead rv">You have prayed. You have waited. And the facts keep talking louder than your faith.</p>
- <p class="teaser rv">What if there is another way to walk it? ↓</p>
+ <h2 class="big rv">Believing God for something, and it’s taking long?</h2>
+ <p class="lead rv">You have prayed. You have waited. And the reports keep talking louder than His promise.</p>
+ <p class="teaser rv">There’s a way to walk it ↓</p>
 </div></section>
 
 <section class="card"><div class="sheet">
  <div class="no rv">01 · What it is</div>
- <h2 class="rv">Ninety days to live what we say we believe.</h2>
- <p class="rv">The Faith Project is a journey from Kingdom Seekers Ministry that helps believers line their lives up with the realities of God’s Kingdom, seeking first His Kingdom <span class="ref">(Matthew 6:33)</span>.</p>
- <blockquote class="rv"><p>“I have been crucified with Christ; it is no longer I who live, but Christ lives in me; and the life which I now live in the flesh I live by faith in the Son of God.”</p><cite>Galatians 2:20 · NKJV</cite></blockquote>
- <p class="teaser rv">Here is how it works ↓</p>
-</div></section>
-
-<section class="card"><div class="sheet">
- <div class="no rv">02 · Four moves</div>
- <h2 class="rv">Renew. Stand. Act. Live.</h2>
- <div class="grid rv">
-  <div class="box"><h3><span>1</span>Renew the mind</h3><p>His Word renews our thinking <span class="ref">(Rom 12:2)</span>, and teaching clears wrong ideas that block faith.</p></div>
-  <div class="box"><h3><span>2</span>Stand on the Word</h3><p>Sickness, lack, fear: we hold His promises. Jesus is the truth <span class="ref">(John 14:6)</span>.</p></div>
-  <div class="box"><h3><span>3</span>Act on it</h3><p>Faith without works is dead <span class="ref">(James 2:26)</span>. Obedience makes promises live.</p></div>
-  <div class="box"><h3><span>4</span>Live by faith</h3><p>Christ lives and acts through us, with the Word, prayer and clear understanding.</p></div>
- </div>
- <p class="teaser rv">How long does it last? ↓</p>
+ <h2 class="rv">90 days of learning to live what we say we believe.</h2>
+ <p class="rv">We seek first the Kingdom <span class="ref">(Matthew 6:33)</span> and let His Word renew our minds <span class="ref">(Romans 12:2)</span>. Not positive thinking. Symptoms, bills and delays are real. They just don’t get the final word.</p>
+ <blockquote class="rv"><p>“Let us hold fast the confession of our hope without wavering, for He who promised is faithful.”</p><cite>Hebrews 10:23 · NKJV</cite></blockquote>
+ <p class="teaser rv">It starts with one thing ↓</p>
 </div></section>
 
 <section class="card"><div class="sheet dark">
- <div class="no rv">03 · The 90 days</div>
- <div class="big90 rv">90</div>
- <h2 class="rv" style="margin-top:8px">days. Not a passing season.</h2>
- <div class="dates rv"><div><b>4 Jan</b><span>Day 1 · Mon</span></div><div><b>3 Apr</b><span>Day 90 · Sat</span></div></div>
- <p class="rv">As we commit, the character of Christ is formed in us, wrong ideas are corrected, and Kingdom life becomes our reality. <span class="ref">Philippians 2:12</span></p>
- <p class="teaser rv">What is it made of? ↓</p>
+ <div class="no rv">02 · Your case</div>
+ <div class="big90 rv" style="font-size:clamp(70px,22vw,110px)">1</div>
+ <h2 class="rv">matter. 1 scripture. All 90 days.</h2>
+ <p class="rv">Choose one thing you are believing God for, and one scripture that speaks to it. You carry it for the whole project. The goal is more than receiving it: it is knowing Jesus.</p>
+ <p class="rv" style="font-size:14px">You don’t need to tell us what it is.</p>
+ <p class="teaser rv">So what will you actually do? ↓</p>
 </div></section>
 
 <section class="card"><div class="sheet">
- <div class="no rv">04 · Seven parts</div>
- <h2 class="rv">What the Faith Project is made of.</h2>
- <div class="chips rv"><span>Daily meditation</span><span>Prayer & fasting</span><span>Clearing misconceptions</span><span>Standing firm</span><span>Acting on the Word</span><span>Accountability</span><span>Practical application</span></div>
- <p class="rv" style="margin-top:14px">The goal is simple but profound: to bring the truths of God’s Word into daily life and remove the barriers caused by misunderstanding Scripture.</p>
- <p class="teaser rv">And what are you believing for? ↓</p>
+ <div class="no rv">03 · Every day</div>
+ <h2 class="rv">Your daily five.</h2>
+ <ul class="check rv">
+  <li><b>The Word before the phone.</b> Give it the first place in your day.</li>
+  <li><b>Read one chapter of the Bible.</b> Every day, for 90 days.</li>
+  <li><b>Meditate three times.</b> Morning, midday and night, saying the scripture aloud. <span class="ref">Joshua 1:8</span></li>
+  <li><b>Pray in the Spirit.</b> Start at 20 minutes, build to one hour by week 6. <span class="ref">Jude 20</span></li>
+  <li><b>One line at night.</b> In your journal: did my story change today?</li>
+ </ul>
+ <p class="teaser rv">Here’s how a day looks ↓</p>
 </div></section>
 
 <section class="card"><div class="sheet">
- <div class="no rv">05 · Your case</div>
- <h2 class="big rv">One matter. One scripture. All 90 days.</h2>
- <p class="lead rv">You choose one thing you are believing God for, and one scripture that speaks to it, and carry both through the project.</p>
- <p class="rv">The goal is more than receiving it. It is knowing Jesus. You choose it in week one; you do not need to tell us now. Bills, symptoms and delays are real. They just do not get the final word.</p>
- <p class="teaser rv">What will it ask of you? ↓</p>
-</div></section>
-
-<section class="card"><div class="sheet">
- <div class="no rv">06 · I will · 1 of 2</div>
- <h2 class="rv">Three daily habits.</h2>
- <ol class="items rv">
-  <li><span class="n">1</span><div><h3>Meditate, three times a day</h3><p>Morning, midday, night: speak the Scripture aloud and pray for understanding. <span class="ref">Joshua 1:8</span></p></div></li>
-  <li><span class="n">2</span><div><h3>Pray in the Spirit</h3><p>Start near 20 minutes and build toward an hour a day. <span class="ref">Ephesians 6:18</span></p></div></li>
-  <li><span class="n">3</span><div><h3>Check in with a partner</h3><p>At least every other day, praying for and encouraging each other. <span class="ref">Ecclesiastes 4:9–10</span></p></div></li>
+ <div class="no rv">04 · A day in the project</div>
+ <h2 class="rv">It fits around your life.</h2>
+ <ol class="tl rv">
+  <li><span>Morning</span><div><b>20 min or more</b>Before the phone: your scripture, the day’s scripture, your chapter, prayer.</div></li>
+  <li><span>Midday</span><div><b>10 min</b>Say the scripture once, slowly, and pray.</div></li>
+  <li><span>All day</span><div><b>Seconds</b>A glance back to Him at each change of activity.</div></li>
+  <li><span>Night</span><div><b>10 min</b>Meditate, then one line in your journal.</div></li>
  </ol>
- <p class="teaser rv">And weekly? ↓</p>
+ <p class="teaser rv">And each week? ↓</p>
 </div></section>
 
 <section class="card"><div class="sheet">
- <div class="no rv">06 · I will · 2 of 2</div>
- <h2 class="rv">Three weekly rhythms.</h2>
- <ol class="items rv">
-  <li><span class="n">4</span><div><h3>Fast</h3><p>One day a week at first, then two, 6 am to 6 pm. <span class="ref">Isaiah 58:6</span></p></div></li>
-  <li><span class="n">5</span><div><h3>Attend the teaching</h3><p>Monday and Wednesday teaching, Friday discussion and testimonies. <span class="ref">Hebrews 10:25</span></p></div></li>
-  <li><span class="n">6</span><div><h3>Be honest and open</h3><p>Speak about struggles so others can pray. His power is made perfect in weakness. <span class="ref">2 Cor 12:9</span></p></div></li>
- </ol>
- <div class="note rv"><b>Health first.</b> If pregnant, diabetic or on medication, ask your leader about a different fast. Miss a day? Come back the same day.</div>
+ <div class="no rv">05 · Every week</div>
+ <h2 class="rv">Your weekly rhythm.</h2>
+ <ul class="check rv">
+  <li><b>Fast.</b> One day a week in weeks 1–2, then two days. 6 am to 6 pm.</li>
+  <li><b>Teaching, Monday and Wednesday.</b> <span class="ref">Hebrews 10:25</span></li>
+  <li><b>Friday.</b> Discussion, practice and testimonies.</li>
+  <li><b>One new step on your case.</b> Something practical, every week.</li>
+  <li><b>Your partner.</b> Check on each other at least every other day. <span class="ref">Ecclesiastes 4:9–10</span></li>
+ </ul>
+ <p class="teaser rv">What you’ll leave behind ↓</p>
 </div></section>
 
 <section class="card"><div class="sheet">
- <div class="no rv">07 · I will avoid</div>
- <h2 class="rv">Seven things that hinder the renewing of the mind.</h2>
- <div class="chips r rv"><span>Complacency</span><span>Worldly distractions</span><span>Negative speech</span><span>Sinful behaviour</span><span>Unbelief & fear</span><span>Isolation</span><span>Trusting worldly systems</span></div>
- <p class="rv" style="margin-top:14px">Not rules for their own sake. Each one is a door that lets doubt back in. <span class="ref">Psalm 20:7 · 2 Timothy 1:7</span></p>
- <p class="teaser rv">How do you know it is working? ↓</p>
+ <div class="no rv">06 · For 90 days I will avoid</div>
+ <h2 class="rv">Six things that steal faith.</h2>
+ <ul class="x rv">
+  <li><b>Words that contradict God.</b> <span class="ref">Proverbs 18:21</span></li>
+  <li><b>The phone, news and busyness</b> taking the Word’s place. <span class="ref">1 Cor 6:12</span></li>
+  <li><b>Feeding fear,</b> offence, bitterness or lust. <span class="ref">2 Cor 10:5</span></li>
+  <li><b>One life on Sunday,</b> another on Monday. <span class="ref">John 8:31</span></li>
+  <li><b>Cutting corners</b> to force the answer. <span class="ref">Psalm 37:7</span></li>
+  <li><b>Walking alone.</b> <span class="ref">Ecclesiastes 4:9–10</span></li>
+ </ul>
+ <p class="teaser rv">Worried you can’t keep up? ↓</p>
 </div></section>
 
 <section class="card"><div class="sheet">
- <div class="no rv">08 · Check-in</div>
- <h2 class="rv">Every two weeks, an honest look.</h2>
- <div class="grid rv">
-  <div class="box"><h3><span>A</span>Practices</h3><p>Rate 1 to 5: meditation, prayer, sessions, fasting, partner.</p></div>
-  <div class="box"><h3><span>B</span>Avoided</h3><p>Rate 1 to 5: distractions, negative speech, fear and more.</p></div>
-  <div class="box"><h3><span>C</span>Character</h3><p>What has changed in my thoughts and actions?</p></div>
-  <div class="box"><h3><span>D</span>Action plan</h3><p>Scriptures, prayer focus and a practical step.</p></div>
- </div>
- <p class="rv" style="margin-top:12px">Progress, not perfection. God will complete what He began in you. <span class="ref">Philippians 1:6</span></p>
+ <div class="no rv">07 · Before you worry</div>
+ <h2 class="rv">You won’t be left behind.</h2>
+ <ul class="check rv">
+  <li><b>Miss a day?</b> You are not out. Come back the same day.</li>
+  <li><b>Health first.</b> Pregnant, diabetic, on medication or unwell? Your leader will help you with a different fast. Never stop treatment.</li>
+  <li><b>You have a partner</b> and a group walking with you.</li>
+  <li><b>Every two weeks,</b> a short honest check-in on how you’re doing.</li>
+ </ul>
  <p class="teaser rv">Ready to commit? ↓</p>
 </div></section>
 
 <section class="card"><div class="sheet dark">
- <div class="no rv">09 · The pledge</div>
- <h2 class="rv">A sacred commitment to God.</h2>
- <p class="rv">I will be <b style="color:#fff">diligent</b>, <b style="color:#fff">honest</b> and <b style="color:#fff">accountable</b>. I will trust God’s Word, avoid what hinders me, and live set apart for Him.</p>
- <p class="rv" style="font-style:italic">“I make this promise not as a mere ritual, but as a heartfelt desire to honour God, grow in faith, and become a vessel for His Kingdom purposes.”</p>
- <p class="rv"><span class="ref">Commit your way to the Lord, trust also in Him, and He shall bring it to pass. Psalm 37:5</span></p>
- <p class="teaser rv">Sign it. Join us. ↓</p>
+ <div class="no rv">08 · The pledge</div>
+ <h2 class="rv">My pledge.</h2>
+ <p class="rv pledgetext">Before God, I commit to these 90 days. I will give myself to His Word, prayer and fasting. I will act on what He says and be honest when I fall short. I will not trade the truth for what I see or feel. By the help of the Holy Spirit, I will be a faithful witness to Jesus Christ.</p>
+ <p class="teaser rv">Sign it below ↓</p>
 </div></section>
 
 <section class="card reg" id="c-reg"><div class="sheet">
- <div class="no">10 · Join us</div>
+ <div class="no">09 · Join us</div>
  <h2>Register for the Faith Project.</h2>
  <p>Add your details and sign the pledge. We will message you on WhatsApp with your orientation date.</p>
  <form id="f" novalidate>
@@ -295,9 +301,9 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
 <script>
 // Address that receives sign-ups. Empty = preview only, nothing is sent.
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbydI7n5aoIKjDEzoSHMIN8l8KdHj_OqO6-qED8c78nD1-pfRqPoo6aT9qn62ronKRyqpw/exec";
-const feed=document.getElementById('feed'),cards=[...document.querySelectorAll('.card')],dots=document.getElementById('dots'),count=document.getElementById('count'),next=document.getElementById('next');
-cards.forEach((c,i)=>{const d=document.createElement('i');dots.appendChild(d)});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=cards.indexOf(e.target);e.target.classList.add('in');[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');next.classList.toggle('hide',i===0||i>=cards.length-1)}}),{root:feed,threshold:.6});
+const feed=document.getElementById('feed'),cards=[...document.querySelectorAll('.card')],bar=document.getElementById('bar'),count=document.getElementById('count'),next=document.getElementById('next');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=cards.indexOf(e.target);e.target.classList.add('in');bar.style.width=((i+1)/cards.length*100)+'%';count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');next.classList.toggle('hide',i===0||i>=cards.length-1)}}),{root:feed,threshold:.6});
 cards.forEach(c=>io.observe(c));
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('c-reg').scrollIntoView()}));
 next.classList.add('hide');
