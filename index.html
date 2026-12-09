@@ -123,6 +123,7 @@ ol.items{list-style:none;margin-top:6px}
 .tl li:after{content:"";position:absolute;left:76px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--red)}
 .tl span{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brown);padding-top:9px}
 .tl div{font-size:14px;color:var(--ink2);line-height:1.45}.tl b{display:block;color:var(--ink);font-size:15px}
+.pledgeintro{font-size:15px;line-height:1.55;font-weight:600;padding-bottom:16px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.18)}
 .pledgetext{font-size:17.5px!important;line-height:1.6;font-style:italic;color:#f6ecdc!important}
 .prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:21;background:rgba(58,29,17,.12)}
 .prog i{display:block;height:100%;width:0;background:var(--red);transition:width .35s ease}
@@ -286,6 +287,7 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
 <section class="card"><div class="sheet dark">
  <div class="no rv">08 · The pledge</div>
  <h2 class="rv">My pledge.</h2>
+ <p class="rv pledgeintro">This is not a casual sign-up. It is a promise you make to Jesus: that you will give your best and make the sacrifice, so He can form a character of faith in you. Read it slowly, and make it yours.</p>
  <p class="rv pledgetext">Before God, I commit to these 90 days. I will give myself to His Word, prayer and fasting. I will act on what He says and be honest when I fall short. I will not trade the truth for what I see or feel. By the help of the Holy Spirit, I will be a faithful witness to Jesus Christ.</p>
  <p class="teaser rv">Sign it below ↓</p>
 </div></section>
@@ -322,7 +324,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const 
 // Narration: one switch for the whole page. Paused stays paused on every slide; playing plays each slide's voice as it arrives.
 // All audio is downloaded when the page opens and played through one Web Audio player, unlocked by the first tap,
 // so phones let each slide's voice start on swipe without another tap.
-const VO_COUNT=9, AV='5', snd=document.getElementById('snd');
+const VO_COUNT=9, AV='6', snd=document.getElementById('snd');
 const AC=window.AudioContext||window.webkitAudioContext;
 let ctx=null,out=null,bedGain=null,bedSrc=null,bufs=[],bedBuf=null,src=null,srcIdx=-1,doneIdx=-1,soundOn=false,cur=0,timer=0;
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
