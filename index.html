@@ -322,7 +322,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const 
 // Narration: one switch for the whole page. Paused stays paused on every slide; playing plays each slide's voice as it arrives.
 // All audio is downloaded when the page opens and played through one Web Audio player, unlocked by the first tap,
 // so phones let each slide's voice start on swipe without another tap.
-const VO_COUNT=9, AV='4', snd=document.getElementById('snd');
+const VO_COUNT=9, AV='5', snd=document.getElementById('snd');
 const AC=window.AudioContext||window.webkitAudioContext;
 let ctx=null,out=null,bedGain=null,bedSrc=null,bufs=[],bedBuf=null,src=null,srcIdx=-1,doneIdx=-1,soundOn=false,cur=0,timer=0;
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
