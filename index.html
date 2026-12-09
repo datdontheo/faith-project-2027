@@ -36,6 +36,15 @@ a{color:inherit}
 .dots{position:fixed;right:7px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:7px}
 .dots i{width:5px;height:5px;border-radius:50%;background:rgba(58,29,17,.28);transition:all .25s;display:block}
 .dots i.on{background:var(--red);height:18px;border-radius:3px}
+.snd{position:fixed;right:14px;bottom:12px;z-index:25;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;font:700 12px/1 inherit;font-family:inherit;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--brown);padding:10px 15px 10px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(36,20,14,.25);transition:padding .25s,background .25s}
+.snd svg{width:16px;height:16px;fill:currentColor;flex:none}
+.snd .pa{display:none}.snd.on .pa{display:block}.snd.on .pl{display:none}
+.snd.on{padding:10px;background:var(--red)}.snd.on b{display:none}
+.snd:not(.on):not(.used){animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 18px rgba(36,20,14,.25),0 0 0 0 rgba(154,74,34,.45)}50%{box-shadow:0 6px 18px rgba(36,20,14,.25),0 0 0 10px rgba(154,74,34,0)}}
+.snd .eq{display:none;gap:2px;align-items:flex-end;height:14px}.snd.on.talk .eq{display:flex}.snd.on.talk .pa{display:none}
+.snd .eq i{width:3px;background:#fff;border-radius:1px;animation:eq .9s ease-in-out infinite}.snd .eq i:nth-child(2){animation-delay:.2s}.snd .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
 .count{position:fixed;left:18px;bottom:18px;z-index:20;font-weight:700;font-size:11px;letter-spacing:.2em;color:var(--ink2)}
 .next{position:fixed;left:0;right:0;bottom:12px;z-index:20;display:flex;justify-content:center;pointer-events:none}
 .next span{font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);background:rgba(255,255,255,.75);padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px);animation:bob 1.6s ease-in-out infinite}
@@ -143,6 +152,7 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
   </svg><a class="pill" href="#c-reg" data-go="reg">Register</a></div>
 <div class="prog"><i id="bar"></i></div>
 <div class="count" id="count"></div>
+<button class="snd" id="snd" type="button" aria-label="Play narration"><svg class="pl" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span class="eq"><i></i><i></i><i></i></span><b>Listen</b></button>
 <div class="next" id="next"><span>Swipe up ↑</span></div>
 
 <div class="feed" id="feed">
@@ -303,7 +313,23 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbydI7n5aoIKjDEzoSHMIN8l8KdHj_OqO6-qED8c78nD1-pfRqPoo6aT9qn62ronKRyqpw/exec";
 const feed=document.getElementById('feed'),cards=[...document.querySelectorAll('.card')],bar=document.getElementById('bar'),count=document.getElementById('count'),next=document.getElementById('next');
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=cards.indexOf(e.target);e.target.classList.add('in');bar.style.width=((i+1)/cards.length*100)+'%';count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');next.classList.toggle('hide',i===0||i>=cards.length-1)}}),{root:feed,threshold:.6});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=cards.indexOf(e.target);e.target.classList.add('in');bar.style.width=((i+1)/cards.length*100)+'%';count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');next.classList.toggle('hide',i===0||i>=cards.length-1);setCard(i)}}),{root:feed,threshold:.6});
+
+// Narration: one switch for the whole page. Paused stays paused on every slide; playing plays each slide's voice as it arrives.
+const VO_COUNT=9, snd=document.getElementById('snd');
+const bed=new Audio('audio/bed.mp3');bed.loop=true;bed.preload='none';
+const vo=[];function getVo(i){if(i>=VO_COUNT)return null;if(!vo[i]){const a=new Audio('audio/vo'+(i+1)+'.mp3');a.preload='auto';a.onplay=()=>talk(true);a.onpause=a.onended=()=>talk(false);vo[i]=a}return vo[i]}
+let soundOn=false,cur=0;
+function talk(t){snd.classList.toggle('talk',t&&soundOn);try{bed.volume=t?.55:1}catch(_){}}
+function stopAll(){vo.forEach(a=>{if(a){a.pause()}})}
+function setCard(i){if(i===cur&&vo[i]&&!vo[i].paused)return;const changed=i!==cur;cur=i;stopAll();vo.forEach((a,k)=>{if(a&&k!==i)a.currentTime=0});const a=getVo(i);getVo(i+1);
+ if(a&&changed)a.currentTime=0;
+ if(soundOn&&a){setTimeout(()=>{if(soundOn&&cur===i)a.play().catch(()=>{})},450)}}
+function setSound(on){soundOn=on;snd.classList.add('used');snd.classList.toggle('on',on);snd.setAttribute('aria-label',on?'Pause narration':'Play narration');
+ if(on){bed.play().catch(()=>{});const a=getVo(cur);if(a){if(a.ended)a.currentTime=0;a.play().catch(()=>{})}}
+ else{bed.pause();stopAll();talk(false)}}
+snd.addEventListener('click',()=>setSound(!soundOn));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn){bed.pause();stopAll()}else if(!document.hidden&&soundOn){bed.play().catch(()=>{});const a=getVo(cur);if(a&&!a.ended)a.play().catch(()=>{})}});
 cards.forEach(c=>io.observe(c));
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('c-reg').scrollIntoView()}));
 next.classList.add('hide');
