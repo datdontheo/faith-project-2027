@@ -146,6 +146,7 @@ form .pill{width:100%;padding:17px;font-size:15px;margin-top:4px}
 .card.reg{align-items:flex-start;padding-top:64px}
 .card.reg .sheet{max-height:100%;overflow-y:auto}
 .foot{text-align:center;font-size:12.5px;color:var(--ink2);margin-top:16px}
+.reg button[type=submit]:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
@@ -364,6 +365,7 @@ next.classList.add('hide');
 setTimeout(()=>{if(feed.scrollTop<10)next.classList.remove('hide')},1800);
 const f=document.getElementById('f'),msg=document.getElementById('msg');
 function say(t,ok){msg.textContent=t;msg.className='msg show'+(ok?' ok':'')}
+let sending=false;
 f.addEventListener('submit',async e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
@@ -372,8 +374,14 @@ f.addEventListener('submit',async e=>{
  if(!document.getElementById('pl').checked||!document.getElementById('ok').checked) return say('Please tick both boxes to sign the pledge and confirm contact.');
  const data={name:v('name'),whatsapp:v('wa'),email:v('email'),location:[v('loc'),v('country')].filter(Boolean).join(', '),kingdomSeekers:v('church'),walk:v('walk'),why:v('why'),pledge:'signed',signedAt:new Date().toISOString()};
  if(!FORM_ENDPOINT) return say('Preview only: sign-ups are not connected yet, so nothing was sent.');
- try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});if(!r.ok)throw 0;f.reset();say('Thank you. You are registered. We will message you on WhatsApp with your next steps.',true)}
+ if(sending) return;
+ const btn=f.querySelector('button[type=submit]'),label=btn.textContent;
+ sending=true;btn.disabled=true;btn.textContent='Sending…';say('Sending your registration. This can take a few seconds.',true);
+ try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});if(!r.ok)throw 0;
+  const t=(await r.text()).trim();if(t!=='ok'&&t!=='duplicate')throw 0;f.reset();
+  say(t==='duplicate'?'You are already registered with this WhatsApp number, so there is no need to register again. We will message you with your next steps.':'Thank you. You are registered. We will message you on WhatsApp with your next steps.',true)}
  catch(_){say('Something went wrong. Please try again, or WhatsApp 050 898 2656.')}
+ finally{sending=false;btn.disabled=false;btn.textContent=label}
 });
 </script>
 </body>
